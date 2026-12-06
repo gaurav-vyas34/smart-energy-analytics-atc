@@ -1,0 +1,11 @@
+{
+  "demand_forecast_mape_pct": 4.68,
+  "theft_precision_pct": 100.0,
+  "theft_recall_pct": 90.91,
+  "theft_auc_roc": 0.992,
+  "outage_auc_roc": 0.942,
+  "default_auc_roc": 0.991,
+  "total_annual_leakage_rs_cr": 356.0,
+  "commercial_theft_leakage_rs_cr": 201.74,
+  "technical_leakage_rs_cr": 154.27
+}

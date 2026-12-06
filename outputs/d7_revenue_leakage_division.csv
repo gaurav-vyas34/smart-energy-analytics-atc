@@ -1,0 +1,7 @@
+division,feeders,annual_input_mwh,avg_atc_loss_pct,avg_tariff_rs_kwh,tech_loss_rs_cr,comm_loss_rs_cr,total_loss_rs_cr
+East Industrial,4,536713.0,27.57,6.86,37.78,63.61,101.39
+West Commercial,4,392618.8,24.26,6.68,28.83,34.52,63.35
+Outer Semi-Urban,4,230777.8,36.92,6.88,19.86,38.83,58.69
+Rural Peri-Urban,4,183874.6,39.62,6.72,16.11,32.76,48.87
+South Metro,4,430350.7,15.5,6.93,29.86,16.39,46.25
+North Urban,4,328682.2,16.36,6.83,21.83,15.63,37.45

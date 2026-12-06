@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.env
+# Exclude uncompressed >100 MB DS-1 text file (compressed uci_household_power.zip is included)
+data/raw/ds1_uci/household_power_consumption.txt

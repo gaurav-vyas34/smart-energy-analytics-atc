@@ -1,0 +1,6 @@
+segment,consumer_count,avg_actual_kwh,avg_billed_kwh,avg_bill_rs,avg_collection_rate_pct,avg_delay_days,avg_default_prob_pct
+At-Risk,483,540.53,496.92,3254.93,85.85,16.86,10.75
+Defaulter,309,809.64,741.14,5056.14,60.4,51.76,99.62
+Low-Usage,1321,417.34,409.1,2706.44,98.05,2.77,0.05
+Theft-Suspect,297,726.96,349.65,2266.28,89.1,13.15,1.95
+VIP,90,7491.97,6295.9,45330.48,87.06,14.87,20.37
