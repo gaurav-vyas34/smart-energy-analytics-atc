@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Energy Analytics — Product Showcase | Gaurav Vyas</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Smart Energy Analytics</h1>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">CESC Rajasthan</span>
+          </div>
+          <p class="text-xs text-slate-500">AT&amp;C Loss Reduction Platform • Interactive Case Study by Gaurav Vyas</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="uxNotesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition">
+          <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>UX &amp; Product Notes</span>
+        </button>
+        <a href="https://github.com/gaurav-vyas34/smart-energy-analytics-atc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i>
+          <span>GitHub Repo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Overview & Controls -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1 max-w-xl">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">4-Module Decision System</span>
+          <span class="text-[11px] text-slate-400">•</span>
+          <span class="text-[11px] text-slate-500">Interactive Demo Simulation</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Built to turn complex utility ML outputs (Prophet, Isolation Forest, XGBoost + SHAP) into clear, actionable workflows for grid operators.
+        </p>
+      </div>
+
+      <!-- Zone Filter -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[11px] font-semibold text-slate-400 mr-1">Feeder Zone:</span>
+        <button type="button" data-zone="all" class="zone-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition">All Zones</button>
+        <button type="button" data-zone="urban" class="zone-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition">Urban</button>
+        <button type="button" data-zone="industrial" class="zone-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition">Industrial</button>
+        <button type="button" data-zone="semi" class="zone-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition">Semi-Urban</button>
+      </div>
+    </section>
+
+    <!-- 4-Module Switcher Tabs -->
+    <nav aria-label="Dashboard Modules" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-module="demand" class="mod-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm whitespace-nowrap transition">
+        <i data-lucide="trending-up" class="w-4 h-4"></i>
+        <span>1. Demand Forecasting</span>
+      </button>
+      <button type="button" data-module="theft" class="mod-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 whitespace-nowrap transition">
+        <i data-lucide="shield-alert" class="w-4 h-4"></i>
+        <span>2. Theft Detection (SHAP)</span>
+      </button>
+      <button type="button" data-module="outage" class="mod-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 whitespace-nowrap transition">
+        <i data-lucide="activity" class="w-4 h-4"></i>
+        <span>3. Outage Prediction</span>
+      </button>
+      <button type="button" data-module="default" class="mod-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 whitespace-nowrap transition">
+        <i data-lucide="receipt" class="w-4 h-4"></i>
+        <span>4. Payment Default</span>
+      </button>
+    </nav>
+
+    <!-- Dynamic Module View -->
+    <div id="moduleStage" class="space-y-5">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <!-- Deliverables Strip -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-bold text-slate-900">Complete Project Architecture (10 Deliverables)</h2>
+        <span class="text-xs text-slate-500">CESC Rajasthan • 67-file repository</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="font-bold text-slate-900 mb-1">4-Page Streamlit App</div>
+          <p class="text-slate-600 leading-relaxed">Unified operator UI (<code class="text-emerald-700 font-semibold">dashboard/app.py</code>) surfacing forecasts, anomaly scores, and risk queues.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="font-bold text-slate-900 mb-1">Explainable ML Pipeline</div>
+          <p class="text-slate-600 leading-relaxed">Prophet forecasting + Isolation Forest &amp; XGBoost with SHAP driver attribution for field teams.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="font-bold text-slate-900 mb-1">Executive Deliverables</div>
+          <p class="text-slate-600 leading-relaxed">Packaged into <code class="text-emerald-700 font-semibold">D9_Executive_Report.pdf</code> and <code class="text-emerald-700 font-semibold">D10_Final_Presentation.pptx</code>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal -->
+  <div id="modalOverlay" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl p-5 shadow-xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">UX &amp; Product Thinking</span>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="font-bold text-slate-900 mb-1">1. Translating ML into Plain-English Actions</div>
+          <p>Field engineers don’t want raw SHAP values or model hyperparameters. Every flagged meter pairs a risk score with its top human-readable drivers (e.g., nighttime load drop, zero-consumption streaks).</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="font-bold text-slate-900 mb-1">2. Progressive Disclosure</div>
+          <p>Instead of dumping 15 charts on one screen, the workflow splits into four focused tasks: Forecasting, Theft Inspection, Outage Readiness, and Collections.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="font-bold text-slate-900 mb-1">3. Built for Non-Technical Stakeholders</div>
+          <p>Designed alongside an executive PDF report and deck so utility leadership and field teams share the same source of truth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg z-40"></div>
+
+  <script>
+    const state = {
+      module: 'demand',
+      zone: 'all',
+      horizon: '7d',
+      selectedMeterId: 'MTR-4092',
+      outageFilter: 'all',
+      dispatchedFeeders: {},
+      contactedAccounts: {}
+    };
+
+    let activeChart = null;
+
+    const zoneMultipliers = { all: 1.0, urban: 0.45, industrial: 0.35, semi: 0.20 };
+
+    const meterSamples = [
+      { id: 'MTR-4092', zone: 'urban', feeder: 'F-12 Vaishali', score: 92, drivers: { 'Night Load Drop': 42, 'Zero-Read Streak': 28, 'Seasonal Variance': 15, 'Billing Gap': 7 } },
+      { id: 'MTR-7184', zone: 'industrial', feeder: 'F-04 RIICO', score: 87, drivers: { 'Off-Peak Spike': 38, 'Power Factor Dip': 31, 'Phase Imbalance': 12, 'Billing Gap': 6 } },
+      { id: 'MTR-2219', zone: 'semi', feeder: 'F-19 Bassi', score: 79, drivers: { 'Zero-Read Streak': 35, 'Night Load Drop': 24, 'Meter Tamper Flag': 14, 'Billing Gap': 6 } },
+      { id: 'MTR-5530', zone: 'urban', feeder: 'F-08 Malviya', score: 74, drivers: { 'Seasonal Variance': 29, 'Night Load Drop': 22, 'Phase Imbalance': 15, 'Billing Gap': 8 } }
+    ];
+
+    const feederOutages = [
+      { id: 'FD-101', name: 'Feeder F-12 (Vaishali)', zone: 'urban', risk: 'High Risk', load: '88%', issue: 'Transformer thermal spike' },
+      { id: 'FD-204', name: 'Feeder F-04 (RIICO)', zone: 'industrial', risk: 'High Risk', load: '93%', issue: 'Peak harmonic distortion' },
+      { id: 'FD-309', name: 'Feeder F-19 (Bassi)', zone: 'semi', risk: 'Scheduled', load: '64%', issue: 'Routine line maintenance' }
+    ];
+
+    const defaultAccounts = [
+      { id: 'ACC-881', name: 'Apex Cold Storage', zone: 'industrial', risk: 'High', bucket: '60+ Days' },
+      { id: 'ACC-342', name: 'Jaipur Knitwear Unit', zone: 'urban', risk: 'Medium', bucket: '30–60 Days' },
+      { id: 'ACC-119', name: 'Surya Agro Mills', zone: 'semi', risk: 'High', bucket: '60+ Days' }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function destroyChart() {
+      if (activeChart) {
+        activeChart.destroy();
+        activeChart = null;
+      }
+    }
+
+    function renderDemand() {
+      const m = zoneMultipliers[state.zone];
+      const labels = state.horizon === '7d'
+        ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+        : ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'];
+      const actualBase = state.horizon === '7d' ? [310, 325, 340, 332, 355, 348, 320] : [318, 334, 349, 341];
+      const forecastBase = state.horizon === '7d' ? [312, 328, 336, 335, 352, 345, 324] : [320, 331, 346, 344];
+
+      const actual = actualBase.map(v => Math.round(v * m));
+      const forecast = forecastBase.map(v => Math.round(v * m));
+      const peakVal = Math.max(...forecast);
+
+      const stage = document.getElementById('moduleStage');
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Forecast Model</span>
+            <div class="text-lg font-bold text-slate-900 mt-1">Prophet Time-Series</div>
+            <p class="text-xs text-slate-500 mt-0.5">Captures daily &amp; seasonal load cycles</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Simulated Peak Load</span>
+            <div class="text-lg font-bold text-emerald-700 mt-1">${peakVal} MW</div>
+            <p class="text-xs text-slate-500 mt-0.5">Filtered by active feeder zone</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex flex-col justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Forecast Horizon</span>
+            <div class="flex gap-2 mt-2">
+              <button type="button" data-horizon="7d" class="horizon-btn flex-1 py-1.5 rounded-lg text-xs font-semibold ${state.horizon === '7d' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}">7 Days</button>
+              <button type="button" data-horizon="30d" class="horizon-btn flex-1 py-1.5 rounded-lg text-xs font-semibold ${state.horizon === '30d' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}">30 Days</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Actual vs. Prophet Forecast Load (MW)</h2>
+              <p class="text-xs text-slate-500">Illustrative simulation demonstrating operator trend view</p>
+            </div>
+          </div>
+          <div class="relative h-64">
+            <canvas id="mainChart"></canvas>
+          </div>
+        </section>
+      `;
+
+      const ctx = document.getElementById('mainChart').getContext('2d');
+      activeChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Actual Load (MW)', data: actual, borderColor: '#0F172A', backgroundColor: 'rgba(15,23,42,0.08)', tension: 0.35, borderWidth: 2 },
+            { label: 'Prophet Forecast (MW)', data: forecast, borderColor: '#059669', borderDash: [5, 5], tension: 0.35, borderWidth: 2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: false, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } }
+        }
+      });
+    }
+
+    function renderTheft() {
+      const list = state.zone === 'all' ? meterSamples : meterSamples.filter(m => m.zone === state.zone);
+      const selected = list.find(m => m.id === state.selectedMeterId) || list[0];
+
+      const stage = document.getElementById('moduleStage');
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Flagged Meter Queue</h2>
+                <p class="text-xs text-slate-500">Isolation Forest + XGBoost anomaly ranking (tap row to inspect)</p>
+              </div>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${list.map(m => {
+                const isSel = selected && m.id === selected.id;
+                return `
+                  <button type="button" data-meter="${m.id}" class="meter-row w-full py-3 px-3 rounded-xl flex items-center justify-between text-left transition ${isSel ? 'bg-emerald-50/80' : 'hover:bg-slate-50'}">
+                    <div>
+                      <div class="text-xs font-bold text-slate-900">${m.id}</div>
+                      <div class="text-[11px] text-slate-500">${m.feeder}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold ${m.score >= 85 ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700'}">
+                      Risk ${m.score}/100
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+            <div class="mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">SHAP Explainability</span>
+              <h2 class="text-sm font-bold text-slate-900">Why ${selected ? selected.id : ''} Was Flagged</h2>
+              <p class="text-xs text-slate-500">Top feature contributions translated for field inspection</p>
+            </div>
+            <div class="relative h-56">
+              <canvas id="mainChart"></canvas>
+            </div>
+          </section>
+        </div>
+      `;
+
+      if (selected) {
+        const ctx = document.getElementById('mainChart').getContext('2d');
+        activeChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: Object.keys(selected.drivers),
+            datasets: [{
+              label: 'SHAP Risk Contribution',
+              data: Object.values(selected.drivers),
+              backgroundColor: ['#059669', '#0D9488', '#F59E0B', '#64748B'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { grid: { color: '#F1F5F9' } }, y: { grid: { display: false } } }
+          }
+        });
+      }
+    }
+
+    function renderOutage() {
+      const list = feederOutages.filter(f => {
+        const zOk = state.zone === 'all' || f.zone === state.zone;
+        const fOk = state.outageFilter === 'all' || f.risk === state.outageFilter;
+        return zOk && fOk;
+      });
+
+      const stage = document.getElementById('moduleStage');
+      stage.innerHTML = `
+        <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Feeder Outage Risk Queue</h2>
+              <p class="text-xs text-slate-500">Prioritize preventive maintenance before unplanned trips</p>
+            </div>
+            <div class="flex gap-1.5">
+              ${['all', 'High Risk', 'Scheduled'].map(f => `
+                <button type="button" data-outage-filter="${f}" class="outage-filter-btn px-3 py-1 rounded-full text-xs font-medium ${state.outageFilter === f ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}">
+                  ${f === 'all' ? 'All' : f}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${list.map(f => {
+              const dispatched = !!state.dispatchedFeeders[f.id];
+              return `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[11px] font-bold text-slate-400">${f.id}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${f.risk === 'High Risk' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700'}">${f.risk}</span>
+                    </div>
+                    <div class="text-xs font-bold text-slate-900">${f.name}</div>
+                    <p class="text-xs text-slate-600 mt-1">${f.issue} • Load ${f.load}</p>
+                  </div>
+                  <button type="button" data-dispatch="${f.id}" class="dispatch-btn w-full py-2 rounded-lg text-xs font-semibold transition ${dispatched ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-900 text-white hover:bg-slate-800'}">
+                    ${dispatched ? 'Crew Dispatched ✓' : 'Dispatch Inspection'}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDefault() {
+      const list = state.zone === 'all' ? defaultAccounts : defaultAccounts.filter(a => a.zone === state.zone);
+
+      const stage = document.getElementById('moduleStage');
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-900">Collection Risk Segmentation</h2>
+            <p class="text-xs text-slate-500 mb-3">Illustrative account distribution by payment risk tier</p>
+            <div class="relative h-56">
+              <canvas id="mainChart"></canvas>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-900 mb-1">Priority Follow-Up Accounts</h2>
+            <p class="text-xs text-slate-500 mb-3">Track outreach status across overdue commercial accounts</p>
+            <div class="space-y-2.5">
+              ${list.map(acc => {
+                const done = !!state.contactedAccounts[acc.id];
+                return `
+                  <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-bold text-slate-900">${acc.name}</div>
+                      <div class="text-[11px] text-slate-500">${acc.id} • Overdue ${acc.bucket}</div>
+                    </div>
+                    <button type="button" data-contact="${acc.id}" class="contact-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${done ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-900 text-white hover:bg-slate-800'}">
+                      ${done ? 'Contacted ✓' : 'Log Outreach'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+
+      const ctx = document.getElementById('mainChart').getContext('2d');
+      activeChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Low Risk (On-Time)', 'Medium Risk (30–60d)', 'High Risk (60+d)'],
+          datasets: [{
+            data: [68, 21, 11],
+            backgroundColor: ['#059669', '#F59E0B', '#E11D48'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+    }
+
+    function render() {
+      destroyChart();
+
+      document.querySelectorAll('.zone-btn').forEach(b => {
+        const active = b.dataset.zone === state.zone;
+        b.className = `zone-btn px-3 py-1.5 rounded-full text-xs transition ${active ? 'font-semibold bg-slate-900 text-white' : 'font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70'}`;
+      });
+
+      document.querySelectorAll('.mod-btn').forEach(b => {
+        const active = b.dataset.module === state.module;
+        b.className = `mod-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`;
+      });
+
+      if (state.module === 'demand') renderDemand();
+      if (state.module === 'theft') renderTheft();
+      if (state.module === 'outage') renderOutage();
+      if (state.module === 'default') renderDefault();
+
+      lucide.createIcons();
+    }
+
+    document.addEventListener('click', (e) => {
+      const zBtn = e.target.closest('.zone-btn');
+      if (zBtn) { state.zone = zBtn.dataset.zone; render(); return; }
+
+      const mBtn = e.target.closest('.mod-btn');
+      if (mBtn) { state.module = mBtn.dataset.module; render(); return; }
+
+      const hBtn = e.target.closest('.horizon-btn');
+      if (hBtn) { state.horizon = hBtn.dataset.horizon; render(); return; }
+
+      const meterBtn = e.target.closest('.meter-row');
+      if (meterBtn) { state.selectedMeterId = meterBtn.dataset.meter; render(); return; }
+
+      const oBtn = e.target.closest('.outage-filter-btn');
+      if (oBtn) { state.outageFilter = oBtn.dataset.outageFilter; render(); return; }
+
+      const dBtn = e.target.closest('.dispatch-btn');
+      if (dBtn) {
+        const id = dBtn.dataset.dispatch;
+        state.dispatchedFeeders[id] = !state.dispatchedFeeders[id];
+        render();
+        showToast(state.dispatchedFeeders[id] ? `Inspection dispatched for ${id}` : `Dispatch cleared for ${id}`);
+        return;
+      }
+
+      const cBtn = e.target.closest('.contact-btn');
+      if (cBtn) {
+        const id = cBtn.dataset.contact;
+        state.contactedAccounts[id] = !state.contactedAccounts[id];
+        render();
+        showToast(state.contactedAccounts[id] ? `Outreach logged for ${id}` : `Status reset for ${id}`);
+        return;
+      }
+
+      if (e.target.id === 'modalOverlay') {
+        document.getElementById('modalOverlay').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('uxNotesBtn').addEventListener('click', () => {
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    });
+
+    render();
+  </script>
+</body>
+</html>
